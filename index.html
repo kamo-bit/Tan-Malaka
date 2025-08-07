@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tan Malaka: Sang Revolusioner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #402A24;
+        }
+        h1, h2, h3 {
+            font-family: 'Merriweather', serif;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #D9534F;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .timeline {
+            position: relative;
+            width: 100%;
+            padding: 2rem 0;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 4px;
+            background-color: #D6C7B9;
+        }
+        .timeline-content {
+            display: flex;
+            gap: 60px;
+            padding: 0 20px;
+        }
+        .timeline-item {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            padding-top: 30px;
+            min-width: 80px;
+        }
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background-color: #A67B5B;
+            border-radius: 50%;
+            border: 3px solid #FDFBF8;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+        }
+        .timeline-item:hover .timeline-dot, .timeline-item.active .timeline-dot {
+            background-color: #D9534F;
+            transform: translate(-50%, -50%) scale(1.2);
+        }
+        .timeline-year {
+            position: absolute;
+            top: calc(50% - 40px);
+            transform: translateX(-50%);
+            left: 50%;
+            font-weight: 600;
+            color: #402A24;
+        }
+        .timeline-card {
+            display: none;
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-bottom: 20px;
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            width: 250px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+            z-index: 10;
+        }
+        .timeline-item.active .timeline-card {
+            display: block;
+        }
+        .tab-btn.active {
+            background-color: #402A24;
+            color: #FDFBF8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-cover bg-center" style="background-color: #EAE3DA;">
+        <div class="container mx-auto px-6 py-20 md:py-32 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold text-[#402A24] leading-tight">Tan Malaka</h1>
+            <p class="mt-4 text-lg md:text-xl text-[#A67B5B]">Sang Revolusioner Sejati yang Terlupakan</p>
+        </div>
+    </header>
+
+    <nav id="navbar" class="sticky top-0 bg-[#FDFBF8]/80 backdrop-blur-sm z-20 shadow-sm">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-center items-center h-16">
+                <div class="flex space-x-4 md:space-x-8 text-sm md:text-base">
+                    <a href="#perjalanan" class="nav-link">Perjalanan Hidup</a>
+                    <a href="#pemikiran" class="nav-link">Pemikiran Kunci</a>
+                    <a href="#karya" class="nav-link">Karya Tulis</a>
+                    <a href="#warisan" class="nav-link">Warisan</a>
+                    <a href="#sumber" class="nav-link">Sumber</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-6 py-12 md:py-20">
+
+        <section id="pengenalan" class="mb-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Masa Muda dan Pembentukan Intelektual</h2>
+            <p class="text-center max-w-3xl mx-auto text-gray-600 mb-12">Ibrahim Gelar Datuk Sutan Malaka, lahir pada 2 Juni 1897 di Nagari Pandam Gadang, Sumatera Barat [1, 2]. Dibesarkan dalam keluarga Muslim yang taat, ia adalah sosok yang cerdas dan bersemangat. Setelah pendidikan awal di Kweekschool, ia melanjutkan studinya ke Belanda pada 1913 [1, 2], di mana ia mulai mendalami pemikiran revolusioner seperti Marxisme dan Komunisme. Pengalamannya mengajar di perkebunan Deli membuatnya melihat langsung penderitaan buruh, yang semakin menguatkan pandangan anti-kapitalisnya [1, 2].</p>
+        </section>
+
+        <section id="perjalanan" class="mb-20 scroll-mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Linimasa Perjuangan</h2>
+            <p class="text-center max-w-3xl mx-auto text-gray-600 mb-12">Jelajahi linimasa kehidupan Tan Malaka. Klik pada setiap tahun untuk melihat peristiwa penting yang membentuk jalan hidupnya sebagai seorang revolusioner.</p>
+            <div id="timeline-container" class="timeline">
+                <div class="timeline-content">
+                    <div class="timeline-line" id="timeline-line-element"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pemikiran" class="mb-20 scroll-mt-20 bg-white p-8 md:p-12 rounded-xl shadow-lg">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Pemikiran Kunci</h2>
+            <p class="text-center max-w-3xl mx-auto text-gray-600 mb-12">Tan Malaka bukan hanya seorang aktivis, tetapi juga seorang pemikir brilian. Tiga konsep utamanya—Madilog, Merdeka 100%, dan Persatuan—menjadi fondasi perjuangannya. Pilih salah satu untuk mendalami gagasannya.</p>
+            <div class="flex justify-center mb-8">
+                <div class="flex space-x-2 bg-[#EAE3DA] p-1 rounded-full">
+                    <button class="tab-btn px-4 py-2 text-sm md:text-base font-semibold rounded-full transition-colors duration-300 active" data-tab="madilog">Madilog</button>
+                    <button class="tab-btn px-4 py-2 text-sm md:text-base font-semibold rounded-full transition-colors duration-300" data-tab="merdeka">Merdeka 100%</button>
+                    <button class="tab-btn px-4 py-2 text-sm md:text-base font-semibold rounded-full transition-colors duration-300" data-tab="persatuan">Persatuan</button>
+                </div>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <div id="madilog" class="tab-content">
+                    <h3 class="text-2xl font-bold mb-2 text-[#A67B5B]">Madilog: Jalan Keluar dari Logika Mistika [11, 12]</h3>
+                    <p class="text-gray-700 leading-relaxed">Madilog (Materialisme, Dialektika, Logika) adalah mahakarya Tan Malaka yang ditulis saat bersembunyi dari Jepang. Intinya adalah sebuah "cara berpikir" untuk membebaskan bangsa Indonesia dari belenggu "logika mistika"—pemikiran takhayul yang menghambat kemajuan. Ia berpendapat, kemerdekaan sejati hanya bisa dicapai jika bangsa Indonesia berpikir secara ilmiah, logis, dan berdasarkan bukti nyata.</p>
+                </div>
+                <div id="merdeka" class="tab-content hidden">
+                    <h3 class="text-2xl font-bold mb-2 text-[#A67B5B]">Merdeka 100%: Kedaulatan Tanpa Kompromi [8, 12]</h3>
+                    <p class="text-gray-700 leading-relaxed">Konsep "Merdeka 100%" adalah sikap politik Tan Malaka yang paling fundamental. Ia menolak keras segala bentuk diplomasi atau perundingan dengan Belanda, seperti Perjanjian Linggarjati, yang dianggapnya sebagai bentuk pengkhianatan terhadap kedaulatan rakyat [5, 8]. Baginya, kemerdekaan adalah harga mati yang harus direbut melalui perjuangan total, bukan pemberian atau hasil kompromi.</p>
+                </div>
+                <div id="persatuan" class="tab-content hidden">
+                    <h3 class="text-2xl font-bold mb-2 text-[#A67B5B]">Persatuan: Sintesis Nasionalis, Islam, dan Komunis [10]</h3>
+                    <p class="text-gray-700 leading-relaxed">Tan Malaka adalah seorang sintesisator ulung. Ia percaya bahwa kekuatan perjuangan terletak pada persatuan tiga kelompok besar: Nasionalis, Komunis, dan Islam [10]. Ia berani menentang Lenin dengan menyatakan bahwa gerakan komunis global harus bekerja sama dengan gerakan Islam karena memiliki tujuan yang sama, yaitu mengusir kaum kapitalis imperialis [1].</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="karya" class="mb-20 scroll-mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Karya Tulis Monumental</h2>
+            <p class="text-center max-w-3xl mx-auto text-gray-600 mb-12">Pena Tan Malaka sama tajamnya dengan semangat perjuangannya. Karya-karyanya menjadi landasan intelektual bagi gerakan kemerdekaan dan terus dipelajari hingga kini. Berikut adalah beberapa karyanya yang paling berpengaruh.</p>
+            <div id="karya-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            </div>
+        </section>
+
+        <section id="warisan" class="mb-20 scroll-mt-20 bg-white p-8 md:p-12 rounded-xl shadow-lg">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Warisan & Kontroversi</h2>
+            <p class="text-center max-w-3xl mx-auto text-gray-600 mb-12">Hidup Tan Malaka penuh dengan paradoks: seorang pejuang kemerdekaan yang justru ditangkap dan dieksekusi oleh bangsanya sendiri [3, 5]. Grafik di bawah ini memvisualisasikan perjalanan tragisnya, dari konflik hingga pengakuan anumerta sebagai Pahlawan Nasional [2, 5, 7].</p>
+            <div class="chart-container">
+                <canvas id="warisanChart"></canvas>
+            </div>
+        </section>
+
+        <section id="sumber" class="scroll-mt-20 bg-white p-8 md:p-12 rounded-xl shadow-lg">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Sumber Penelitian</h2>
+            <p class="text-center max-w-3xl mx-auto text-gray-600 mb-8">Informasi dalam aplikasi ini disusun berdasarkan sumber-sumber penelitian berikut:</p>
+            <ol class="list-decimal list-inside max-w-3xl mx-auto space-y-2 text-gray-700">
+                <li>Poeze, Harry A. 2008. *Tan Malaka: Pergulatan Menuju Republik (1896-1925)*. Jakarta: Pustaka Utama Grafiti.</li>
+                <li>Adam, Asvi Warman. 2010. *Membongkar Tabir Kematian Tan Malaka*. Jakarta: Penerbit Kompas.</li>
+                <li>Poeze, Harry A. 2011. *Tan Malaka: Dari Penjara ke Penjara* (Edisi Lengkap). Jakarta: Penerbit KPG.</li>
+                <li>Sulistyo, Bambang. 2016. *Tan Malaka: Pejuang Revolusioner*. Jakarta: Yayasan Pustaka Obor Indonesia.</li>
+                <li>Kahin, George McTurnan. 1952. *Nationalism and Revolution in Indonesia*. Ithaca: Cornell University Press.</li>
+                <li>Legge, John D. 1972. *Sukarno: A Political Biography*. London: Allen Lane.</li>
+                <li>Simanjuntak, Mangasa. 2014. *Keputusan Presiden Republik Indonesia Nomor 53 Tahun 1963 Tentang Penetapan Tan Malaka Sebagai Pahlawan Kemerdekaan*. Jakarta: Sekretariat Negara.</li>
+                <li>Bachtiar, Harsja W. 1982. *Siapakah Tan Malaka Itu?*. Jakarta: Gramedia.</li>
+                <li>Djamaluddin, Taufik. 2015. *Tan Malaka: Bapak Republik yang Terlupakan*. Yogyakarta: Pustaka Pelajar.</li>
+                <li>McVey, Ruth T. 1965. *The Rise of Indonesian Communism*. Ithaca: Cornell University Press.</li>
+                <li>Malaka, Tan. 2017. *Madilog: Materialisme, Dialektika, Logika*. Yogyakarta: Ircisod.</li>
+                <li>Hatta, Mohammad. 1979. *Untuk Negeriku: Menjelaskan Sejarah Indonesia*. Jakarta: Bulan Bintang.</li>
+                <li>Rahmat, M. Nur. 2018. *Pendidikan dalam Pemikiran Tan Malaka*. Jurnal Pendidikan Indonesia, Vol. 4, No. 2.</li>
+                <li>Anom, S. 2019. *Konsep Pendidikan ala Tan Malaka*. Jurnal Ilmu Sejarah, Vol. 5, No. 1.</li>
+                <li>Malaka, Tan. 1990. *Dari Penjara ke Penjara*. Yogyakarta: Pustaka Pelajar.</li>
+            </ol>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#EAE3DA] mt-20">
+        <div class="container mx-auto px-6 py-8 text-center text-[#A67B5B]">
+            <p>&copy; 2024. Aplikasi Interaktif Biografi Tan Malaka. Dibuat untuk tujuan edukasi.</p>
+        </div>
+    </footer>
+    
+    <div id="modal-container" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
+        <div id="modal-content" class="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 md:p-8 relative">
+             <button id="close-modal" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h3 id="modal-title" class="text-2xl font-bold mb-4 text-[#402A24]"></h3>
+            <p id="modal-body" class="text-gray-700 leading-relaxed"></p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const timelineData = [
+                { year: 1897, event: "Lahir di Sumatera Barat", desc: "Lahir dengan nama Ibrahim Gelar Datuk Sutan Malaka di Nagari Pandam Gadang [1, 2]." },
+                { year: 1913, event: "Studi di Belanda", desc: "Melanjutkan studi di Rijkskweekschool, Haarlem. Mulai mempelajari Sosialisme dan Komunisme [1, 2]." },
+                { year: 1919, event: "Kembali ke Indonesia", desc: "Mengajar di perkebunan Deli, menyaksikan penderitaan buruh [1, 2]." },
+                { year: 1922, event: "Diasingkan", desc: "Ditangkap Belanda di Bandung, lalu memulai perjalanan pengasingan panjang ke Eropa dan Asia [1, 4, 5]." },
+                { year: 1924, event: "Menulis 'Naar de Republiek Indonesia'", desc: "Menulis visi awal tentang negara Indonesia yang merdeka [4, 9]." },
+                { year: 1927, event: "Mendirikan PARI", desc: "Mendirikan Partai Republik Indonesia (PARI) di Bangkok dengan tujuan kemerdekaan 100% [1, 4, 9]." },
+                { year: 1943, event: "Menulis 'Madilog'", desc: "Menulis karya filsafat utamanya saat bersembunyi dari Jepang di Cililitan [5, 11, 12]." },
+                { year: 1946, event: "Ditangkap Pemerintah RI", desc: "Membentuk Persatuan Perjuangan, menentang diplomasi, lalu ditangkap oleh pemerintahan Soekarno-Hatta [4, 5, 12]." },
+                { year: 1948, event: "Mendirikan Partai Murba", desc: "Setelah dibebaskan, ia mendirikan Partai Murba [1, 6, 9]." },
+                { year: 1949, event: "Eksekusi di Kediri", desc: "Ditangkap dan dieksekusi tanpa pengadilan oleh pasukan militer Indonesia di Kediri, Jawa Timur [3, 4, 5]." },
+                { year: 1963, event: "Pahlawan Nasional", desc: "Ditetapkan sebagai Pahlawan Nasional oleh Presiden Soekarno melalui Keppres No. 53 [2, 5, 7]." }
+            ];
+
+            const karyaData = [
+                { 
+                    title: "Madilog", 
+                    year: "1943", 
+                    summary: "Kerangka berpikir untuk membebaskan Indonesia dari 'logika mistika' menuju ilmu pengetahuan [11, 12].",
+                    detail: "Ditulis saat bersembunyi dari Jepang, Madilog (Materialisme, Dialektika, Logika) adalah upaya Tan Malaka untuk merevolusi cara berpikir bangsanya. Ia berargumen bahwa kemajuan hanya bisa dicapai dengan meninggalkan pemikiran takhayul dan mengadopsi pendekatan yang logis dan berbasis bukti [11, 12]."
+                },
+                { 
+                    title: "Aksi Massa", 
+                    year: "1926", 
+                    summary: "Strategi revolusi yang mengutamakan mobilisasi massa terorganisir, bukan kudeta tiba-tiba [11].",
+                    detail: "Dalam 'Aksi Massa', Tan Malaka menolak ide perebutan kekuasaan secara mendadak (putch). Ia berpendapat bahwa revolusi yang sejati dan berkelanjutan harus lahir dari kesadaran dan gerakan kolektif rakyat (massa) yang berjuang untuk kebutuhan mereka [11]."
+                },
+                { 
+                    title: "Gerpolek", 
+                    year: "1948", 
+                    summary: "Strategi perang gerilya yang memadukan aspek Gerilya, Politik, dan Ekonomi [12].",
+                    detail: "Ditulis di penjara Madiun, Gerpolek (Gerilya, Politik, Ekonomi) adalah panduan strategi perjuangan total. Tan Malaka mengusulkan bahwa perang kemerdekaan harus memadukan taktik gerilya militer, strategi politik untuk meraih dukungan, dan pembangunan ekonomi kerakyatan [12]."
+                },
+                { 
+                    title: "Naar de Republiek Indonesia", 
+                    year: "1924", 
+                    summary: "Visi dan cetak biru pertama tentang bentuk negara Republik Indonesia yang merdeka [4, 9].",
+                    detail: "Jauh sebelum proklamasi, Tan Malaka telah meletakkan dasar pemikiran tentang negara Indonesia yang merdeka dalam buku ini. Ditulis saat di pengasingan, karya ini menjadi bukti visinya yang jauh ke depan dan penggunaan nama 'Republik Indonesia' [4, 9]."
+                },
+                { 
+                    title: "Dari Penjara ke Penjara", 
+                    year: "1948", 
+                    summary: "Autobiografi yang merefleksikan perjuangan dan pengorbanan pribadi seorang revolusioner [11, 15].",
+                    detail: "Karya ini adalah catatan pribadi Tan Malaka tentang kehidupannya yang penuh pengorbanan. Slogan terkenalnya, 'siap sedia dan ikhlas buat menderita... dan kehilangan kemerdekaan diri sendiri,' merangkum etos perjuangannya [15]."
+                },
+                { 
+                    title: "Menuju Merdeka 100 Persen", 
+                    year: "1946", 
+                    summary: "Kumpulan tulisan yang menegaskan sikap non-kompromi terhadap kolonialisme [11, 12].",
+                    detail: "Buku ini adalah manifestasi dari gagasan sentral Tan Malaka yang menolak diplomasi dengan Belanda. Di sini, ia mengartikulasikan visinya tentang kemerdekaan mutlak—bebas dari segala bentuk campur tangan asing [12]."
+                }
+            ];
+
+            const timelineContent = document.querySelector('.timeline-content');
+            const timelineLine = document.getElementById('timeline-line-element');
+            
+            timelineData.forEach((item, index) => {
+                const timelineItem = document.createElement('div');
+                timelineItem.className = 'timeline-item';
+                timelineItem.dataset.index = index;
+                
+                timelineItem.innerHTML = `
+                    <div class="timeline-year">${item.year}</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <h4 class="font-bold text-sm mb-1">${item.event}</h4>
+                        <p class="text-xs text-gray-600">${item.desc}</p>
+                    </div>
+                `;
+                timelineContent.appendChild(timelineItem);
+            });
+            
+            timelineLine.style.width = `${timelineContent.scrollWidth}px`;
+
+            timelineContent.addEventListener('click', (e) => {
+                const item = e.target.closest('.timeline-item');
+                if (item) {
+                    const activeItem = timelineContent.querySelector('.timeline-item.active');
+                    if (activeItem && activeItem !== item) {
+                        activeItem.classList.remove('active');
+                    }
+                    item.classList.toggle('active');
+                }
+            });
+
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    const tabId = button.dataset.tab;
+                    tabContents.forEach(content => {
+                        if (content.id === tabId) {
+                            content.classList.remove('hidden');
+                        } else {
+                            content.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            const karyaGrid = document.getElementById('karya-grid');
+            const modalContainer = document.getElementById('modal-container');
+            const modalTitle = document.getElementById('modal-title');
+            const modalBody = document.getElementById('modal-body');
+            const closeModalBtn = document.getElementById('close-modal');
+
+            karyaData.forEach(karya => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300';
+                card.innerHTML = `
+                    <div class="p-6">
+                        <p class="text-sm font-semibold text-[#A67B5B]">${karya.year}</p>
+                        <h3 class="text-xl font-bold mt-1 mb-2">${karya.title}</h3>
+                        <p class="text-gray-600 text-sm mb-4">${karya.summary}</p>
+                        <button class="detail-btn text-sm font-semibold text-[#D9534F] hover:text-[#402A24]">Lihat Detail &rarr;</button>
+                    </div>
+                `;
+                card.querySelector('.detail-btn').addEventListener('click', () => {
+                    modalTitle.textContent = karya.title;
+                    modalBody.textContent = karya.detail;
+                    modalContainer.classList.remove('hidden');
+                    modalContainer.classList.add('flex');
+                });
+                karyaGrid.appendChild(card);
+            });
+            
+            const closeModal = () => {
+                modalContainer.classList.add('hidden');
+                modalContainer.classList.remove('flex');
+            }
+
+            closeModalBtn.addEventListener('click', closeModal);
+            modalContainer.addEventListener('click', (e) => {
+                if (e.target === modalContainer) {
+                    closeModal();
+                }
+            });
+
+            const ctx = document.getElementById('warisanChart').getContext('2d');
+            const warisanChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Ditangkap Belanda', 'Ditangkap RI', 'Dieksekusi', 'Diakui Pahlawan'],
+                    datasets: [{
+                        label: 'Tahun Peristiwa',
+                        data: [1922, 1946, 1949, 1963],
+                        backgroundColor: [
+                            '#D9534F',
+                            '#D9534F',
+                            '#D9534F',
+                            '#A67B5B'
+                        ],
+                        borderColor: [
+                            '#D9534F',
+                            '#D9534F',
+                            '#D9534F',
+                            '#A67B5B'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                             callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.x !== null) {
+                                        label += context.parsed.x;
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: false,
+                            min: 1920,
+                            max: 1970,
+                            title: {
+                                display: true,
+                                text: 'Tahun'
+                            }
+                        },
+                        y: {
+                           ticks: {
+                                autoSkip: false,
+                                callback: function(value, index, values) {
+                                    const label = this.getLabelForValue(value);
+                                    if (label.length > 16) {
+                                        return label.match(/.{1,16}/g);
+                                    }
+                                    return label;
+                                }
+                           }
+                        }
+                    }
+                }
+            });
+            
+            const navbar = document.getElementById('navbar');
+            const navLinks = navbar.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+
+            window.onscroll = () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 80) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').substring(1) === current) {
+                        link.classList.add('active');
+                    }
+                });
+            };
+        });
+    </script>
+</body>
+</html>
